@@ -13,7 +13,7 @@ class SocketService {
         return
       }
 
-      const serverUrl = process.env.NEXT_PUBLIC_WS_URL || 'http://localhost:3001'
+      const serverUrl = process.env.NEXT_PUBLIC_WS_URL || 'http://localhost:3004'
       
       this.socket = io(serverUrl, {
         transports: ['websocket', 'polling'],

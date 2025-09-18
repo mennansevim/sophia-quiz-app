@@ -152,35 +152,113 @@ export default function HostDashboard() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 py-8">
-        <div className="grid md:grid-cols-2 gap-8">
-          {/* Participants Panel */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-bold text-gray-800 mb-4">
-              Participants ({participants.length})
-            </h2>
-            
-            <div className="space-y-2 max-h-64 overflow-y-auto">
-              {participants.length > 0 ? (
-                participants.map((participant) => (
-                  <div key={participant.id} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                    <span className="font-medium">{participant.name}</span>
-                    <span className="text-sm text-gray-600">Score: {participant.score}</span>
+      {/* Full Viewport Height Participants Section */}
+      <div className="bg-gradient-to-br from-purple-500 to-blue-600 relative overflow-hidden" style={{height: 'calc(100vh - 140px)'}}>
+        {/* Header */}
+        <div className="p-6 pb-4">
+          <h2 className="text-2xl font-bold text-white mb-2">
+            Participants ({participants.length})
+          </h2>
+        </div>
+        
+        {/* Participants Bubble Area - Full Height */}
+        <div className="px-6 pb-32">
+          {participants.length > 0 ? (
+            <div className="relative" style={{height: 'calc(100vh - 300px)', minHeight: '400px'}}>
+              {participants.map((participant, index) => {
+                // Generate random position for each participant
+                const bubbleColors = [
+                  'bg-gradient-to-r from-pink-400 to-pink-600',
+                  'bg-gradient-to-r from-blue-400 to-blue-600',
+                  'bg-gradient-to-r from-green-400 to-green-600',
+                  'bg-gradient-to-r from-yellow-400 to-yellow-600',
+                  'bg-gradient-to-r from-purple-400 to-purple-600',
+                  'bg-gradient-to-r from-indigo-400 to-indigo-600',
+                  'bg-gradient-to-r from-red-400 to-red-600',
+                  'bg-gradient-to-r from-teal-400 to-teal-600'
+                ]
+                
+                const colorIndex = index % bubbleColors.length
+                const randomTop = Math.floor(Math.random() * 85) + 5 // 5% to 90%
+                const randomLeft = Math.floor(Math.random() * 85) + 5 // 5% to 90%
+                
+                // More varied bubble sizes
+                const bubbleSizes = ['w-20 h-20', 'w-24 h-24', 'w-16 h-16', 'w-18 h-18', 'w-22 h-22']
+                const bubbleSize = bubbleSizes[index % bubbleSizes.length]
+                const animationDelay = index * 0.3
+                
+                // Text size based on bubble size
+                const textSize = bubbleSize.includes('24') || bubbleSize.includes('22') ? 'text-sm' : 
+                               bubbleSize.includes('20') ? 'text-xs' : 'text-xs'
+                
+                return (
+                  <div
+                    key={participant.id}
+                    className={`absolute ${bubbleColors[colorIndex]} ${bubbleSize} rounded-full flex items-center justify-center shadow-xl transform transition-all duration-500 hover:scale-110 animate-float cursor-pointer border-2 border-white border-opacity-20`}
+                    style={{
+                      top: `${randomTop}%`,
+                      left: `${randomLeft}%`,
+                      animationDelay: `${animationDelay}s`,
+                      animationDuration: `${3 + Math.random() * 2}s`
+                    }}
+                    title={`${participant.name} - Score: ${participant.score || 0}`}
+                  >
+                    <div className="text-center px-1">
+                      <div className={`text-white font-bold ${textSize} leading-tight max-w-full break-words`}>
+                        {participant.name.length > 12 ? 
+                          participant.name.substring(0, 12) + '...' : 
+                          participant.name
+                        }
+                      </div>
+                      <div className="text-white text-xs opacity-90 font-semibold mt-1">
+                        {participant.score || 0}
+                      </div>
+                    </div>
                   </div>
-                ))
-              ) : (
-                <div className="text-center py-8 text-gray-500">
-                  <div className="text-4xl mb-2">👥</div>
-                  <p>Waiting for participants to join...</p>
-                  <p className="text-sm mt-2">Share PIN <strong>{pin}</strong> with participants</p>
-                </div>
-              )}
+                )
+              })}
+              
+              {/* Enhanced floating animations */}
+              <div className="absolute top-4 right-4 text-white opacity-50 animate-pulse text-2xl">
+                🎆
+              </div>
+              <div className="absolute bottom-4 left-4 text-white opacity-50 animate-ping text-xl">
+                ✨
+              </div>
+              <div className="absolute top-1/2 left-1/4 text-white opacity-30 animate-bounce text-lg" style={{animationDelay: '1s'}}>
+                🎉
+              </div>
+              <div className="absolute top-1/4 right-1/3 text-white opacity-40 animate-wiggle text-xl" style={{animationDelay: '2s'}}>
+                🌟
+              </div>
+              <div className="absolute bottom-1/3 right-1/4 text-white opacity-30 animate-pulse text-lg" style={{animationDelay: '3s'}}>
+                💫
+              </div>
+              <div className="absolute top-1/3 left-1/2 text-white opacity-25 animate-float text-sm" style={{animationDelay: '4s'}}>
+                🌈
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="text-center text-white" style={{height: 'calc(100vh - 300px)', minHeight: '400px)', display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+              <div className="text-8xl mb-6 animate-bounce">🎆</div>
+              <p className="text-2xl font-medium mb-4">Waiting for participants...</p>
+              <p className="text-lg opacity-80">Share PIN <strong className="bg-white bg-opacity-20 px-3 py-2 rounded-lg text-2xl">{pin}</strong> to join!</p>
+              
+              {/* Enhanced waiting animation */}
+              <div className="flex justify-center space-x-3 mt-6">
+                <div className="w-4 h-4 bg-white rounded-full animate-bounce" style={{animationDelay: '0s'}}></div>
+                <div className="w-4 h-4 bg-white rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+                <div className="w-4 h-4 bg-white rounded-full animate-bounce" style={{animationDelay: '0.4s'}}></div>
+              </div>
+            </div>
+          )}
+        </div>
+        
+        {/* Fixed Quiz Controls at Bottom - Full Width */}
+        <div className="absolute bottom-0 left-0 right-0 bg-white bg-opacity-95 backdrop-blur-sm border-t border-white border-opacity-20 p-6">
+          <h3 className="text-lg font-bold text-gray-800 mb-4">Quiz Controls</h3>
 
-          {/* Controls Panel */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-bold text-gray-800 mb-4">Quiz Controls</h2>
+
             
             {!quizStarted ? (
               <div className="space-y-4">
@@ -279,7 +357,6 @@ export default function HostDashboard() {
                 </div>
               </div>
             )}
-          </div>
         </div>
       </div>
     </div>

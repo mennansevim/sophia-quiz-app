@@ -367,19 +367,87 @@ export default function QuizPage() {
           </div>
         ) : (
           <div>
-            <div className="text-yellow-500 text-4xl mb-4">⏳</div>
+            <div className="text-yellow-500 text-4xl mb-4 animate-bounce">⏳</div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">Waiting for Quiz to Start</h3>
             <p className="text-gray-600 mb-4">The host will start the quiz shortly</p>
             
+            {/* Participants Full Screen Bubble Display */}
+            <div className="bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg p-6 mb-4 relative overflow-hidden min-h-48">
+              <h4 className="font-medium text-white mb-4 text-lg">Players Joined ({participants.length})</h4>
+              
+              {participants.length > 0 ? (
+                <div className="relative h-32">
+                  {participants.slice(0, 12).map((participant, index) => {
+                    const bubbleColors = [
+                      'bg-pink-400', 'bg-blue-400', 'bg-green-400', 'bg-yellow-400',
+                      'bg-purple-400', 'bg-indigo-400', 'bg-red-400', 'bg-teal-400',
+                      'bg-orange-400', 'bg-cyan-400', 'bg-lime-400', 'bg-rose-400'
+                    ]
+                    
+                    const colorIndex = index % bubbleColors.length
+                    const randomTop = Math.floor(Math.random() * 60) + 10
+                    const randomLeft = (index * 8) % 85 + 5
+                    const animationDelay = index * 0.2
+                    
+                    // Varied bubble sizes for more visual interest
+                    const bubbleSizes = ['w-12 h-12', 'w-10 h-10', 'w-14 h-14']
+                    const bubbleSize = bubbleSizes[index % bubbleSizes.length]
+                    
+                    return (
+                      <div
+                        key={participant.id}
+                        className={`absolute ${bubbleColors[colorIndex]} ${bubbleSize} rounded-full flex items-center justify-center shadow-lg transform transition-all duration-500 animate-float cursor-pointer hover:scale-110 border-2 border-white border-opacity-30`}
+                        style={{
+                          top: `${randomTop}%`,
+                          left: `${randomLeft}%`,
+                          animationDelay: `${animationDelay}s`,
+                          animationDuration: `${2 + Math.random()}s`
+                        }}
+                        title={participant.name}
+                      >
+                        <span className="text-white font-bold text-xs break-words text-center px-1">
+                          {participant.name.length > 6 ? 
+                            participant.name.substring(0, 6) + '...' : 
+                            participant.name
+                          }
+                        </span>
+                      </div>
+                    )
+                  })}
+                  
+                  {participants.length > 12 && (
+                    <div className="absolute bottom-2 right-2 bg-white bg-opacity-20 rounded-full px-3 py-1">
+                      <span className="text-white text-xs font-bold">+{participants.length - 12}</span>
+                    </div>
+                  )}
+                  
+                  {/* Background decorations */}
+                  <div className="absolute top-2 right-2 text-white opacity-40 animate-pulse">
+                    ✨
+                  </div>
+                  <div className="absolute bottom-2 left-2 text-white opacity-30 animate-bounce">
+                    🎉
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center text-white opacity-80 py-4">
+                  <div className="text-4xl mb-3 animate-bounce">🫧</div>
+                  <p className="text-base font-medium">You're the first to join!</p>
+                </div>
+              )}
+            </div>
+            
             <div className="bg-gray-50 rounded-lg p-4">
-              <h4 className="font-medium text-gray-700 mb-2">Participants ({participants.length})</h4>
               <div className="text-sm text-gray-600 mb-2">
-                {participants.length > 0 ? 'Players are joining...' : 'You are the first to join!'}
+                {participants.length > 0 
+                  ? `${participants.length} player${participants.length > 1 ? 's' : ''} ready to play!` 
+                  : 'Waiting for more players to join...'
+                }
               </div>
               <div className="text-xs text-gray-500 mt-2">
                 Connection: {connectionStatus === 'connected' ? '✅ Connected' : '❌ Disconnected'}
                 <br />Quiz Status: {quizStarted ? '✅ Started' : '⏳ Waiting'}
-                <br />PIN: {pin}
+                <br />PIN: <span className="font-mono font-bold">{pin}</span>
               </div>
             </div>
           </div>
