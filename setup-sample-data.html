@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Setup Sample Quiz Data</title>
+</head>
+<body>
+    <h1>Sample Quiz Setup</h1>
+    <p>Click the button below to add sample quiz data to localStorage:</p>
+    <button onclick="setupSampleData()">Add Sample Quiz</button>
+    <div id="status"></div>
+
+    <script>
+        function setupSampleData() {
+            const sampleQuiz = {
+                "id": "sample-quiz-1",
+                "title": "JavaScript Basics",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "title": "What is the correct way to declare a variable in JavaScript?",
+                        "options": [
+                            "var myVar = 5;",
+                            "variable myVar = 5;",
+                            "v myVar = 5;",
+                            "declare myVar = 5;"
+                        ],
+                        "correctAnswer": 0,
+                        "timeLimit": 30,
+                        "points": 1000
+                    },
+                    {
+                        "id": "q2", 
+                        "title": "Which method is used to add an element to the end of an array?",
+                        "options": [
+                            "array.add()",
+                            "array.push()",
+                            "array.append()",
+                            "array.insert()"
+                        ],
+                        "correctAnswer": 1,
+                        "timeLimit": 25,
+                        "points": 1000
+                    },
+                    {
+                        "id": "q3",
+                        "title": "What does 'DOM' stand for?",
+                        "options": [
+                            "Data Object Model",
+                            "Document Object Model", 
+                            "Dynamic Object Model",
+                            "Display Object Model"
+                        ],
+                        "correctAnswer": 1,
+                        "timeLimit": 20,
+                        "points": 1000
+                    }
+                ],
+                "createdAt": new Date().toISOString()
+            };
+
+            const existingQuizzes = JSON.parse(localStorage.getItem('userQuizzes') || '[]');
+            localStorage.setItem('userQuizzes', JSON.stringify([...existingQuizzes, sampleQuiz]));
+            
+            document.getElementById('status').innerHTML = '<p style="color: green;">✅ Sample quiz added! Go to <a href="/dashboard">/dashboard</a> to see it.</p>';
+        }
+    </script>
+</body>
+</html>
